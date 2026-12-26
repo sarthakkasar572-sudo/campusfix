@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Report a Problem – CampusFix</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="/student-dashboard.html">
+        <span class="brand-mark">CF</span>
+        <span>CampusFix</span>
+      </a>
+      <nav class="nav-links">
+        <a class="btn btn-ghost btn-sm" href="/student-dashboard.html">← Back to Dashboard</a>
+        <span class="nav-user" id="navUserName">Loading...</span>
+        <button class="btn btn-secondary btn-sm" id="logoutBtn" type="button">Log Out</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="max-width:780px;">
+    <div class="page-header">
+      <div>
+        <h1>Report a Campus Problem</h1>
+        <p>Describe the issue clearly so the right maintenance team can resolve it fast.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div id="formError" class="alert alert-error hidden"></div>
+
+      <form id="complaintForm" novalidate>
+        <div class="form-group">
+          <div class="label-row">
+            <label for="title">Issue Title *</label>
+            <span class="char-count" id="titleCount">0 / 140</span>
+          </div>
+          <input type="text" id="title" maxlength="140" placeholder="e.g. Wi-Fi down on 2nd floor of Library" required>
+        </div>
+
+        <div class="form-group">
+          <div class="label-row">
+            <label for="description">Detailed Description *</label>
+            <span class="char-count" id="descCount">0 / 2500</span>
+          </div>
+          <textarea id="description" maxlength="2500" placeholder="Describe what happened, how many students are affected, and when you noticed it..." required></textarea>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px; flex-wrap:wrap; gap:8px;">
+            <span class="form-hint">Tip: Click Smart Suggest to auto-fill category & priority.</span>
+            <button type="button" class="btn btn-accent btn-sm" id="aiSuggestBtn">Smart Suggest (AI Preview)</button>
+          </div>
+          <div id="aiSuggestResult" class="ai-box hidden"></div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="category">Category *</label>
+            <select id="category" required>
+              <option value="">Loading categories...</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="priority">Priority Level</label>
+            <select id="priority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+              <option value="urgent">Urgent (Safety / Critical)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="building">Building / Area *</label>
+            <input type="text" id="building" maxlength="120" placeholder="e.g. Academic Block B" required>
+          </div>
+          <div class="form-group">
+            <label for="room">Room / Floor / Landmark</label>
+            <input type="text" id="room" maxlength="100" placeholder="e.g. Room 204, near stairs">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="photo">Photo Evidence (optional)</label>
+          <div class="dropzone" id="photoDropzone">
+            <input type="file" id="photo" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
+            <div class="dropzone-title" id="dropzoneTitle">Click to choose a photo or drag &amp; drop here</div>
+            <div class="dropzone-sub">JPG, PNG, or WEBP only • Max 5 MB • Protected for you &amp; admins</div>
+          </div>
+          <img id="photoPreview" class="upload-preview hidden" alt="Selected complaint photo preview">
+        </div>
+
+        <div class="form-group">
+          <label class="checkbox-row" for="isAnonymous">
+            <input type="checkbox" id="isAnonymous">
+            <span>
+              Submit Anonymously
+              <small>Your name, email, and roll number will be hidden from admins. You can still track updates and receive notifications on your dashboard.</small>
+            </span>
+          </label>
+        </div>
+
+        <div style="display:flex; gap:12px; justify-content:flex-end; flex-wrap:wrap; margin-top:20px;">
+          <a class="btn btn-secondary" href="/student-dashboard.html">Cancel</a>
+          <button type="submit" class="btn btn-primary" id="submitComplaintBtn">Submit Complaint</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">CampusFix – Protected by role-based access & safe file uploads</div>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/submit-complaint.js"></script>
+</body>
+</html>

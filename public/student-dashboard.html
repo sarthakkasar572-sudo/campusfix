@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard – CampusFix</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="/student-dashboard.html">
+        <span class="brand-mark">CF</span>
+        <span>CampusFix</span>
+      </a>
+      <nav class="nav-links">
+        <a class="btn btn-primary btn-sm" href="/submit-complaint.html">+ New Complaint</a>
+        <span class="nav-user" id="navUserName">Loading...</span>
+        <button class="btn btn-secondary btn-sm" id="logoutBtn" type="button">Log Out</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1>My Campus Complaints</h1>
+        <p>Submit new issues, follow progress updates, and rate resolved fixes.</p>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-secondary" id="toggleNotifBtn">Notifications (<span id="unreadCount">0</span>)</button>
+        <a class="btn btn-primary" href="/submit-complaint.html">Report a Problem</a>
+      </div>
+    </div>
+
+    <section class="card notif-panel hidden" id="notifPanel">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 class="card-title" style="margin:0;">Notifications</h3>
+        <button type="button" class="btn btn-ghost btn-sm" id="markAllReadBtn">Mark all read</button>
+      </div>
+      <div id="notifList"></div>
+    </section>
+
+    <section class="grid-4" style="margin-bottom:20px;">
+      <div class="kpi-card accent-primary">
+        <div class="kpi-label">Total Submitted</div>
+        <div class="kpi-value" id="kpiTotal">0</div>
+      </div>
+      <div class="kpi-card accent-info">
+        <div class="kpi-label">Under Review</div>
+        <div class="kpi-value" id="kpiReview">0</div>
+      </div>
+      <div class="kpi-card accent-warning">
+        <div class="kpi-label">In Progress</div>
+        <div class="kpi-value" id="kpiProgress">0</div>
+      </div>
+      <div class="kpi-card accent-success">
+        <div class="kpi-label">Resolved</div>
+        <div class="kpi-value" id="kpiResolved">0</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
+        <div class="track-inline">
+          <input type="text" id="quickTrackCode" placeholder="Ticket code (e.g. CF-2026-0001)">
+          <button type="button" class="btn btn-accent btn-sm" id="quickTrackBtn">Track Code</button>
+        </div>
+        <span class="form-hint">Jump straight to any ticket you submitted.</span>
+      </div>
+      <div class="filter-bar">
+        <input type="search" id="searchInput" placeholder="Search by ticket code, title, or building...">
+        <select id="statusFilter">
+          <option value="">All Statuses</option>
+          <option value="submitted">Submitted</option>
+          <option value="under_review">Under Review</option>
+          <option value="in_progress">In Progress</option>
+          <option value="resolved">Resolved</option>
+          <option value="rejected">Rejected</option>
+        </select>
+        <button type="button" class="btn btn-secondary" id="applyFilterBtn">Filter</button>
+      </div>
+
+      <div id="ticketsContainer" class="ticket-list">
+        <p class="form-hint">Loading your complaints...</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">CampusFix Student Portal</div>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/student-dashboard.js"></script>
+</body>
+</html>

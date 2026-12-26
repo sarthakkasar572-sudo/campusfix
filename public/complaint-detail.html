@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Complaint Details – CampusFix</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="/index.html">
+        <span class="brand-mark">CF</span>
+        <span>CampusFix</span>
+      </a>
+      <nav class="nav-links">
+        <a class="btn btn-ghost btn-sm" id="backDashboardLink" href="/student-dashboard.html">← Dashboard</a>
+        <span class="nav-user" id="navUserName">Loading...</span>
+        <button class="btn btn-secondary btn-sm" id="logoutBtn" type="button">Log Out</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="detailError" class="alert alert-error hidden" style="margin-top:24px;"></div>
+
+    <div id="detailContent" class="hidden">
+      <div class="page-header">
+        <div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+            <span class="ticket-code" id="ticketCode">—</span>
+            <span id="headerBadges" class="ticket-badges"></span>
+          </div>
+          <h1 id="ticketTitle">Loading...</h1>
+          <p id="ticketSub">—</p>
+        </div>
+        <div id="headerActions"></div>
+      </div>
+
+      <section class="card stepper-card" aria-label="Complaint Progress">
+        <div id="statusStepper" class="stepper"></div>
+      </section>
+
+      <div class="detail-grid">
+        <div style="display:grid; gap:18px;">
+          <section class="card">
+            <h2 class="card-title">Problem Description</h2>
+            <p id="ticketDescription" style="margin:0; white-space:pre-wrap;"></p>
+
+            <div id="attachmentsWrap" class="hidden" style="margin-top:18px;">
+              <h3 class="card-title" style="font-size:0.98rem;">Attached Photo</h3>
+              <div id="attachmentsList"></div>
+            </div>
+          </section>
+
+          <section class="card">
+            <h2 class="card-title">Updates & Discussion</h2>
+            <div id="commentsList" style="margin-bottom:16px;"></div>
+
+            <form id="commentForm">
+              <div class="form-group" style="margin-bottom:10px;">
+                <label for="commentMessage">Add a comment or update</label>
+                <textarea id="commentMessage" style="min-height:82px;" placeholder="Share extra info, ask a question, or post a repair update..." required></textarea>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                <label id="internalToggleWrap" class="hidden" style="display:inline-flex; align-items:center; gap:6px; margin:0; font-weight:500;">
+                  <input type="checkbox" id="isInternal">
+                  Internal staff note (hidden from student)
+                </label>
+                <button type="submit" class="btn btn-primary btn-sm" id="commentSubmitBtn">Post Comment</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="card hidden" id="feedbackSection">
+            <h2 class="card-title">Rate This Resolution</h2>
+            <div id="feedbackExisting" class="hidden"></div>
+            <form id="feedbackForm" class="hidden">
+              <p class="form-hint" style="margin-top:0;">How satisfied are you with how CampusFix resolved your issue?</p>
+              <div class="star-picker" id="starPicker">
+                <button type="button" class="star-btn" data-value="1">★</button>
+                <button type="button" class="star-btn" data-value="2">★</button>
+                <button type="button" class="star-btn" data-value="3">★</button>
+                <button type="button" class="star-btn" data-value="4">★</button>
+                <button type="button" class="star-btn" data-value="5">★</button>
+              </div>
+              <div class="form-group">
+                <label for="feedbackComment">Optional Feedback</label>
+                <textarea id="feedbackComment" style="min-height:76px;" placeholder="What went well? Anything we can improve?"></textarea>
+              </div>
+              <button type="submit" class="btn btn-accent btn-sm">Submit Rating</button>
+            </form>
+          </section>
+        </div>
+
+        <aside style="display:grid; gap:18px;">
+          <section class="card">
+            <h2 class="card-title">Ticket Summary</h2>
+            <div id="ticketMetaList" style="display:grid; gap:8px; font-size:0.9rem;"></div>
+          </section>
+
+          <section class="card hidden" id="adminControlsCard">
+            <h2 class="card-title">Admin Actions</h2>
+            <form id="adminStatusForm">
+              <div class="form-group">
+                <label for="adminStatus">Update Status</label>
+                <select id="adminStatus">
+                  <option value="submitted">Submitted</option>
+                  <option value="under_review">Under Review</option>
+                  <option value="in_progress">In Progress</option>
+                  <option value="resolved">Resolved</option>
+                  <option value="rejected">Rejected</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="adminPriority">Priority</label>
+                <select id="adminPriority">
+                  <option value="low">Low</option>
+                  <option value="medium">Medium</option>
+                  <option value="high">High</option>
+                  <option value="urgent">Urgent</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="adminNote">Progress Note (shown to student)</label>
+                <textarea id="adminNote" style="min-height:76px;" placeholder="e.g. Electrician dispatched, replacement part ordered..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;">Save Status & Priority</button>
+            </form>
+          </section>
+
+          <section class="card hidden" id="aiInsightCard">
+            <h2 class="card-title">Smart AI Insight</h2>
+            <div id="aiInsightBody" class="ai-box" style="margin-top:0;"></div>
+          </section>
+
+          <section class="card">
+            <h2 class="card-title">Status Timeline</h2>
+            <div id="timelineList" class="timeline"></div>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">CampusFix Ticket Tracker</div>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/complaint-detail.js"></script>
+</body>
+</html>

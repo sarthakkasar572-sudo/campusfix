@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusFix – Smart Campus Problem Solver</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="/index.html">
+        <span class="brand-mark">CF</span>
+        <span>CampusFix</span>
+      </a>
+      <nav class="nav-links" id="landingNav">
+        <a class="btn btn-ghost" href="#how-it-works">How it works</a>
+        <a class="btn btn-ghost" href="#departments">Departments</a>
+        <a class="btn btn-secondary" href="/login.html">Log In</a>
+        <a class="btn btn-primary" href="/register.html">Student Sign Up</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="pill-tag">Smart Campus Helpdesk • Live SQLite + REST API</span>
+          <h1>Report campus problems in seconds. <span>Track every fix transparently.</span></h1>
+          <p class="lead">
+            From broken fans and leaking water coolers to Wi-Fi outages and safety hazards,
+            CampusFix connects students directly with campus maintenance teams with live status steppers,
+            protected photo evidence, anonymous reporting, and smart categorization.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="/submit-complaint.html">Report a Problem</a>
+            <a class="btn btn-secondary btn-lg" href="/login.html">Student / Admin Login</a>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Live Campus Resolution Snapshot">
+          <h3>Live Campus Resolution Snapshot</h3>
+          <div class="live-stats">
+            <div class="mini-stat">
+              <div class="num" id="statTotal">—</div>
+              <div class="lbl">Total Tickets</div>
+            </div>
+            <div class="mini-stat">
+              <div class="num" id="statResolved">—</div>
+              <div class="lbl">Resolved Issues</div>
+            </div>
+            <div class="mini-stat">
+              <div class="num" id="statActive">—</div>
+              <div class="lbl">Open / In Progress</div>
+            </div>
+            <div class="mini-stat">
+              <div class="num" id="statRating">—</div>
+              <div class="lbl">Avg. Student Rating</div>
+            </div>
+          </div>
+          <div class="preview-strip">
+            <span><strong id="statDepts">6</strong> Active Departments</span>
+            <span class="badge status-in_progress">Live Ticket Tracking</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="how-it-works">
+      <div class="container">
+        <h2 class="section-title">How CampusFix Works</h2>
+        <p class="section-sub">A standardized three-step workflow from reporting an issue to verified resolution.</p>
+        <div class="grid-3">
+          <div class="card">
+            <div class="step-badge">1</div>
+            <h3 class="card-title">Report With Proof</h3>
+            <p class="form-hint" style="font-size:0.93rem;">
+              Select a category, building, and room. Drag and drop a photo, click Smart Suggest to auto-fill priority, or enable anonymous reporting to protect your identity.
+            </p>
+          </div>
+          <div class="card">
+            <div class="step-badge">2</div>
+            <h3 class="card-title">Auto-Ticket &amp; Progress Stepper</h3>
+            <p class="form-hint" style="font-size:0.93rem;">
+              Every complaint gets a unique ticket code (such as <strong>CF-2026-0001</strong>). Follow every step live: Submitted, Under Review, In Progress, and Resolved.
+            </p>
+          </div>
+          <div class="card">
+            <div class="step-badge">3</div>
+            <h3 class="card-title">Resolve, Export &amp; Rate</h3>
+            <p class="form-hint" style="font-size:0.93rem;">
+              Admins triage urgent issues, post staff updates or private internal notes, export CSV reports, and analyze department workload. Students rate completed fixes.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="departments" style="padding-top:0;">
+      <div class="container">
+        <h2 class="section-title">Campus Departments Covered</h2>
+        <p class="section-sub">Complaints are automatically routed to the right maintenance team.</p>
+        <div class="dept-grid" id="landingDeptGrid">
+          <div class="dept-card"><strong>Loading departments...</strong><span>Fetching live campus directory</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        <div class="card" style="background: linear-gradient(120deg, #eef2ff, #f0fdfa); border-color: #c7d2fe;">
+          <div class="grid-2" style="align-items:center;">
+            <div>
+              <span class="pill-tag" style="background:#fff;">Production-Standard Architecture</span>
+              <h2 class="section-title" style="font-size:1.35rem;">Security-First &amp; Python AI Ready</h2>
+              <p style="margin:0; color:var(--ink-muted);">
+                Built with parameterized SQLite queries, bcrypt password hashing, HttpOnly JWT sessions, strict role-based access control, protected photo serving, CSV export, and a pluggable Python AI microservice contract.
+              </p>
+            </div>
+            <div style="display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap;">
+              <a class="btn btn-primary" href="/register.html">Create Student Account</a>
+              <a class="btn btn-secondary" href="/login.html">Open Demo Console</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <span><strong>CampusFix</strong> – Smart Campus Problem Solver</span>
+      <div class="footer-links">
+        <a href="/login.html">Log In</a>
+        <a href="/register.html">Sign Up</a>
+        <a href="/api/health">API Health</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/index.js"></script>
+</body>
+</html>

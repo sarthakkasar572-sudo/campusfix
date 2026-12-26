@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard – CampusFix</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="/admin-dashboard.html">
+        <span class="brand-mark">CF</span>
+        <span>CampusFix Admin</span>
+      </a>
+      <nav class="nav-links">
+        <span class="nav-user" id="navUserName">Loading...</span>
+        <button class="btn btn-secondary btn-sm" id="logoutBtn" type="button">Log Out</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1>Campus Operations Dashboard</h1>
+        <p>Triage complaints, track department workload, and resolve campus issues quickly.</p>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-accent" id="exportCsvBtn">Export CSV Report</button>
+        <button type="button" class="btn btn-secondary" id="refreshAdminBtn">Refresh Data</button>
+      </div>
+    </div>
+
+    <section class="grid-4" style="margin-bottom:20px;">
+      <div class="kpi-card accent-primary">
+        <div class="kpi-label">Total Complaints</div>
+        <div class="kpi-value" id="admTotal">0</div>
+      </div>
+      <div class="kpi-card accent-warning">
+        <div class="kpi-label">Open / Active</div>
+        <div class="kpi-value" id="admOpen">0</div>
+      </div>
+      <div class="kpi-card accent-success">
+        <div class="kpi-label">Resolved</div>
+        <div class="kpi-value" id="admResolved">0</div>
+      </div>
+      <div class="kpi-card accent-info">
+        <div class="kpi-label">Avg. Rating</div>
+        <div class="kpi-value" id="admRating">—</div>
+      </div>
+    </section>
+
+    <section class="grid-2" style="margin-bottom:20px;">
+      <div class="card">
+        <h2 class="card-title">Complaints by Department</h2>
+        <div id="deptChart"></div>
+      </div>
+      <div class="card">
+        <h2 class="card-title">Complaints by Priority</h2>
+        <div id="priorityChart"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="filter-bar">
+        <input type="search" id="admSearch" placeholder="Search ticket code, title, or building...">
+        <select id="admStatusFilter">
+          <option value="">All Statuses</option>
+          <option value="submitted">Submitted</option>
+          <option value="under_review">Under Review</option>
+          <option value="in_progress">In Progress</option>
+          <option value="resolved">Resolved</option>
+          <option value="rejected">Rejected</option>
+        </select>
+        <select id="admPriorityFilter">
+          <option value="">All Priorities</option>
+          <option value="urgent">Urgent</option>
+          <option value="high">High</option>
+          <option value="medium">Medium</option>
+          <option value="low">Low</option>
+        </select>
+        <select id="admDeptFilter">
+          <option value="">All Departments</option>
+        </select>
+        <button type="button" class="btn btn-primary btn-sm" id="admApplyBtn">Apply</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Ticket</th>
+              <th>Issue & Location</th>
+              <th>Department</th>
+              <th>Reporter</th>
+              <th>Priority</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="admTableBody">
+            <tr><td colspan="7" class="form-hint">Loading complaints...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">CampusFix Admin Console • Role-protected REST API</div>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/admin-dashboard.js"></script>
+</body>
+</html>
